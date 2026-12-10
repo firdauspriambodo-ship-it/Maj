@@ -10,6 +10,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Ekstrak folder app dari app.zip
+        run: |
+          if [ ! -d app ] && [ -f app.zip ]; then unzip -o app.zip; fi
+          ls -R app | head -30
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
